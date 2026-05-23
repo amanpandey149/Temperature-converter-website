@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic AI Temp Converter</title>
+    <!-- Modern Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Initialization Loader -->
+    <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+        <h2>INITIALIZING AI...</h2>
+    </div>
+
+    <!-- Interactive Mouse Glow -->
+    <div class="cursor-glow"></div>
+
+    <!-- Animated Background Particles -->
+    <div class="particles"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Navigation Header -->
+    <nav class="top-nav">
+        <div class="logo">
+            <i class="fa-solid fa-temperature-full"></i>
+            <span>NEXUS TEMP</span>
+        </div>
+        <button id="theme-toggle" class="theme-btn ripple-btn" title="Toggle Theme">
+            <i class="fa-solid fa-sun"></i>
+        </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-container">
+        
+        <!-- Premium Glassmorphism Converter Card -->
+        <div class="glass-card tilt-card" id="converter-card">
+            
+            <!-- Dynamic Thermometer Visual -->
+            <div class="thermometer-wrapper">
+                <div class="thermometer">
+                    <div class="mercury" id="mercury"></div>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label><i class="fa-solid fa-bolt" style="color: var(--primary-color);"></i> Input Value</label>
+                    <input type="number" id="temp-input" placeholder="Enter temperature..." step="any" autocomplete="off">
+                    <div class="error-msg" id="error-msg">Invalid Number Format</div>
+                </div>
+
+                <div class="units-grid">
+                    <div class="select-wrapper">
+                        <label>Origin Unit</label>
+                        <select id="from-unit">
+                            <option value="celsius">Celsius (°C)</option>
+                            <option value="fahrenheit">Fahrenheit (°F)</option>
+                            <option value="kelvin">Kelvin (K)</option>
+                        </select>
+                    </div>
+                    
+                    <button id="swap-btn" class="icon-btn ripple-btn" title="Swap Units">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+
+                    <div class="select-wrapper">
+                        <label>Target Unit</label>
+                        <select id="to-unit">
+                            <option value="fahrenheit">Fahrenheit (°F)</option>
+                            <option value="celsius">Celsius (°C)</option>
+                            <option value="kelvin">Kelvin (K)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neon Glow Convert Button -->
+            <button id="convert-btn" class="glow-btn ripple-btn">
+                <span>COMPUTE</span>
+                <i class="fa-solid fa-microchip"></i>
+            </button>
+
+            <!-- Real-time Result Display -->
+            <div class="result-area" id="result-area">
+                <div class="status-indicator" id="status-indicator">
+                    <i class="fa-solid fa-temperature-half"></i> <span>Ready</span>
+                </div>
+                <div class="result-display">
+                    <span id="result-value">--</span>
+                    <span id="result-unit"></span>
+                </div>
+                <div class="formula-display" id="formula-display">
+                    Awaiting Input Data...
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversion History Panel -->
+        <div class="history-panel tilt-card">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Conversion Log</h3>
+            <ul class="history-list" id="history-list">
+                <!-- JavaScript populates history here -->
+            </ul>
+            <button id="clear-history" class="clear-btn ripple-btn">Clear Log</button>
+        </div>
+
+    </main>
+
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
